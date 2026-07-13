@@ -1,0 +1,78 @@
+# ==============================================================================
+# SentinelScan — Git Ignore Configuration
+# ==============================================================================
+
+# --- Python Core Bytecode / Cache ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg
+
+# --- Virtual Environments ---
+.venv/
+venv/
+env/
+ENV/
+pythonenv*/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Testing & Quality Assurance (Pytest, Ruff, Mypy) ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+.cache/
+htmlcov/
+coverage.xml
+nosetests.xml
+*.cover
+*.py,cover
+
+# --- IDEs and Editors (VS Code, JetBrains, Vim) ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.project
+.pydevproject
+.settings/
+
+# --- Operating System Artifacts (Windows, macOS) ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.bak
+
+# --- SQLite Databases ---
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+*.sqlite3-journal
+
+# --- Application Logging ---
+*.log
+
+# --- SentinelScan Runtime Output Reports ---
+# Ignore all generated scan reports, databases, and logs in output directory
+output/*
+!output/.gitkeep
+!screenshots/.gitkeep

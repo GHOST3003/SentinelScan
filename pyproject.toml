@@ -1,0 +1,115 @@
+[project]
+name = "sentinelscan"
+version = "1.0.0"
+description = "Advanced Network Security Assessment Tool"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+authors = [
+    { name = "Lalit Bairwa", email = "lalitbairwa@example.com" }
+]
+keywords = ["security", "network", "scanner", "cybersecurity", "port-scanner"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+]
+
+# ── Runtime dependencies ──────────────────────────────────────────────────────
+dependencies = [
+    "rich>=13.7.0",        # Terminal output and tables
+]
+
+# ── Optional dev dependencies ─────────────────────────────────────────────────
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.4.0",
+    "mypy>=1.8.0",
+]
+
+# ── Entry point ───────────────────────────────────────────────────────────────
+[project.scripts]
+sentinelscan = "sentinelscan.__main__:main"
+
+# ── Build system ──────────────────────────────────────────────────────────────
+[build-system]
+requires = ["setuptools>=68.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ── Pytest ────────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths      = ["tests"]
+python_files   = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts        = "-v --tb=short --strict-markers"
+markers = [
+    "unit: Pure unit tests (no I/O, no network)",
+    "integration: Tests that exercise multiple components together",
+    "slow: Tests that take more than 5 seconds",
+]
+
+# ── Coverage ──────────────────────────────────────────────────────────────────
+[tool.coverage.run]
+source   = ["src/sentinelscan"]
+omit     = ["*/tests/*", "*/__pycache__/*"]
+branch   = true
+
+[tool.coverage.report]
+show_missing  = true
+skip_covered  = false
+fail_under    = 60
+
+# ── Ruff (linter + formatter) ─────────────────────────────────────────────────
+[tool.ruff]
+line-length    = 100
+target-version = "py313"
+src            = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "N", "UP", "PL", "W", "C90"]
+ignore = [
+    "PLR0913",   # too-many-arguments (scanners naturally have many args)
+    "B008",      # function call in default argument
+    "PLR2004",   # magic value comparison (common for port limits like 65535, 80, 443)
+    "E501",      # line length limit (justified by embedded CSS & HTML reporting content)
+    "PLC0415",   # import at top level (needed for lazy fallback imports of rich)
+    "PLR0911",   # too many return statements (justified in complex reporting loops)
+    "PLR0912",   # too many branches
+    "PLR0915",   # too many statements
+    "C901",      # too complex
+    "E701",      # multiple statements on one line (colon)
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["sentinelscan"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+# ── Mypy ─────────────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version         = "3.13"
+mypy_path              = "src"
+warn_return_any        = true
+warn_unused_configs    = true
+disallow_untyped_defs  = true
+check_untyped_defs     = true
+no_implicit_optional   = true
+warn_redundant_casts   = true
+warn_unused_ignores    = true
+warn_no_return         = true
+warn_unreachable       = true
+ignore_missing_imports = true
